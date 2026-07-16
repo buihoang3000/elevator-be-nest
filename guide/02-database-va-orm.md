@@ -51,30 +51,28 @@ So sánh trực tiếp với `elevator_model.py` + `base.py`:
 
 ```typescript
 // src/common/entities/base.entity.ts  ~ UUIDMixin + timestamps
-import { PrimaryColumn, Column, BeforeInsert } from 'typeorm';
-import { randomUUID } from 'crypto';
+// Kiểu "native TypeORM": DB sinh UUID chuẩn, TypeORM tự quản 2 mốc thời gian.
+import { PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
 export abstract class UuidBaseEntity {
-  // ~ id: String(32) primary key, default uuid4().hex
-  @PrimaryColumn({ type: 'char', length: 32 })
+  // DB sinh UUID v4 (chuỗi 36 ký tự, CÓ dấu '-'). Sau save() mới có id.
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  // ~ created_at/updated_at kiểu BigInteger lưu unix timestamp (giây)
-  @Column({ type: 'bigint' })
-  createdAt: number;
+  // TypeORM tự set khi INSERT (kiểu datetime). Không cần @BeforeInsert.
+  @CreateDateColumn({ type: 'datetime' })
+  createdAt: Date;
 
-  @Column({ type: 'bigint' })
-  updatedAt: number;
-
-  @BeforeInsert()
-  generateDefaults() {
-    if (!this.id) this.id = randomUUID().replace(/-/g, ''); // 32 hex, không dấu '-'
-    const now = Math.floor(Date.now() / 1000);
-    this.createdAt ??= now;
-    this.updatedAt ??= now;
-  }
+  // TypeORM tự cập nhật mỗi lần save() một entity đã tồn tại (~ onupdate).
+  @UpdateDateColumn({ type: 'datetime' })
+  updatedAt: Date;
 }
 ```
+
+> **Lưu ý:** bản này dùng UUID chuẩn 36 ký tự + `datetime`, **khác** bản FastAPI (32-hex +
+> `bigint` unix-second). Gọn và idiomatic hơn, nhưng schema KHÔNG tương thích trực tiếp với
+> DB cũ. Nếu cần chạy song song dữ liệu cũ, quay lại kiểu `@PrimaryColumn({ type: 'char',
+> length: 32 })` + `@BeforeInsert` sinh `randomUUID().replace(/-/g, '')` và cột `bigint`.
 
 ```typescript
 // src/elevators/entities/elevator.entity.ts  ~ ElevatorModel
@@ -117,14 +115,16 @@ Bảng ánh xạ kiểu cột:
 | `mapped_column(String(100))` | `@Column({ type: 'varchar', length: 100 })` |
 | `Mapped[str \| None]` + `nullable=True` | `@Column({ nullable: true })` + `name: string \| null` |
 | `Enum(SomeEnum)` | `@Column({ type: 'enum', enum: SomeEnum })` |
-| `BigInteger` | `@Column({ type: 'bigint' })` |
+| `BigInteger` | `@Column({ type: 'bigint' })` (field số lớn), hoặc `datetime` cho thời gian |
+| `created_at`/`updated_at` | `@CreateDateColumn`/`@UpdateDateColumn` (kế thừa từ base) |
+| PK `uuid4().hex` | `@PrimaryGeneratedColumn('uuid')` |
 | `unique=True` | `@Column({ unique: true })` |
 | `relationship(..., secondary=...)` | `@ManyToMany()` + `@JoinTable()` |
 | `relationship(...)` (1-n) | `@OneToMany()` / `@ManyToOne()` |
 
-> **Bẫy `bigint`**: MySQL driver trả `bigint` dạng **string**. Nếu cần number, cấu hình
-> transformer hoặc ép `Number(...)`. Dự án FastAPI lưu thời gian là unix-seconds (`BigInteger`),
-> nên giữ đúng như vậy để dữ liệu tương thích.
+> **Bẫy `bigint`**: với các field số lớn còn giữ kiểu `bigint` (vd `installationAt` của
+> Elevator), MySQL driver trả về **string** — ép `Number(...)` khi cần. Riêng `createdAt`/
+> `updatedAt` ở bản này đã chuyển sang `datetime` (TypeORM trả `Date`), không còn là số.
 
 ## 2.3 Repository pattern — giữ đúng triết lý "repo không commit"
 
