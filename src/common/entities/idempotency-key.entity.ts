@@ -7,18 +7,18 @@ import { UuidBaseEntity } from './base.entity'
 @Unique('uq_idempotency_key_scope', ['method', 'path'])
 export class IdempotencyKey extends UuidBaseEntity {
 	@Column({ name: 'idempotency_key', type: 'varchar', length: 64 })
-	indempotencyKey: string
+	idempotencyKey: string
 
-	@Column({ type: 'varchar', length: 10 })
+	@Column({ name: 'method', type: 'varchar', length: 10 })
 	method: string
 
-	@Column({ type: 'varchar', length: 255 })
+	@Column({ name: 'path', type: 'varchar', length: 255 })
 	path: string
 
-	@Column({ name: 'request_hash', length: 64 })
+	@Column({ name: 'request_hash', type: 'varchar', length: 64 })
 	requestHash: string
 
-	@Column({ type: 'enum', enum: IdempotencyStatusEnum })
+	@Column({ name: 'status', type: 'enum', enum: IdempotencyStatusEnum })
 	status: IdempotencyStatusEnum
 
 	@Column({ name: 'response_code', type: 'int', nullable: true })

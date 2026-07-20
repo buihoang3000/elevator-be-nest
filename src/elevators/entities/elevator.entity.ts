@@ -8,22 +8,22 @@ import { ElevatorOperator } from './elevator-operator.entity'
 
 @Entity('elevators')
 export class Elevator extends UuidBaseEntity {
-	@Column({ type: 'varchar', length: 100, unique: true })
+	@Column({ name: 'code', type: 'varchar', length: 100, unique: true })
 	code: string
 
-	@Column({ type: 'varchar', length: 255, nullable: true })
+	@Column({ name: 'name', type: 'varchar', length: 255, nullable: true })
 	name: string | null
 
-	@Column({ type: 'varchar', length: 255 })
+	@Column({ name: 'address', type: 'varchar', length: 255 })
 	address: string
 
-	@Column({ type: 'int' })
+	@Column({ name: 'min_floor', type: 'int' })
 	minFloor: number
 
-	@Column({ type: 'int' })
+	@Column({ name: 'max_floor', type: 'int' })
 	maxFloor: number
 
-	@Column({ type: 'enum', enum: ElevatorStatusEnum })
+	@Column({ name: 'status', type: 'enum', enum: ElevatorStatusEnum })
 	status: ElevatorStatusEnum
 
 	@OneToMany(() => ElevatorOperator, (operator) => operator.elevator)

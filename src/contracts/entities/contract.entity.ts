@@ -7,25 +7,25 @@ import { ContractElevator } from './contract-elevator.entity'
 
 @Entity('contracts')
 export class Contracts extends UuidBaseEntity {
-	@Column({ type: 'varchar', length: 100, unique: true })
+	@Column({ name: 'code', type: 'varchar', length: 100, unique: true })
 	code: string
 
-	@Column({ type: 'datetime' })
+	@Column({ name: 'signed_at', type: 'datetime' })
 	signedAt: Date
 
-	@Column({ type: 'datetime' })
+	@Column({ name: 'expired_at', type: 'datetime' })
 	expiredAt: Date
 
-	@Column({ type: 'float' })
+	@Column({ name: 'contract_value', type: 'float' })
 	contractValue: number
 
-	@Column({ type: 'text', nullable: true })
+	@Column({ name: 'description', type: 'text', nullable: true })
 	description: string | null
 
-	@Column({ type: 'int', default: 1 })
+	@Column({ name: 'priority', type: 'int', default: 1 })
 	priority: number
 
-	@Column({ type: 'bool', default: true })
+	@Column({ name: 'is_active', type: 'bool', default: true })
 	isActive: boolean
 
 	@ManyToOne(() => User, { onDelete: 'RESTRICT' })

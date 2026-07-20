@@ -32,9 +32,18 @@ export class UploadSession extends UuidBaseEntity {
 	objectKey: string
 
 	@Column({ name: 's3_upload_id', type: 'varchar', length: 255, nullable: true })
-	s3UplooadId: string | null
+	s3UploadId: string | null
 
 	@Index()
-	@Column({ name: 'file_hash', type: 'varchar', length: 64 })
-	fileHash: string
+	@Column({ name: 'status', type: 'varchar', length: 20 })
+	status: string
+
+	@Column({ name: 'error_code', type: 'varchar', length: 50, nullable: true })
+	errorCode: string | null
+
+	@Column({ name: 'result_file_id', type: 'uuid', nullable: true })
+	resultFileId: string | null
+
+	@Column({ name: 'uploaded_user_id', type: 'uuid', nullable: true })
+	uploadedUserId: string | null
 }

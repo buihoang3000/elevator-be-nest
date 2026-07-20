@@ -4,9 +4,9 @@ export abstract class UuidBaseEntity {
 	@PrimaryGeneratedColumn('uuid')
 	id: string
 
-	@CreateDateColumn({ type: 'datetime' })
+	@CreateDateColumn({ name: 'created_at', type: 'datetime' })
 	createdAt: Date
 
-	@UpdateDateColumn({ type: 'datetime' })
+	@UpdateDateColumn({ name: 'updated_at', type: 'datetime' })
 	updatedAt: Date
 }
