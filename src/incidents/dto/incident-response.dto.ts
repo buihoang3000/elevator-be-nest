@@ -16,15 +16,15 @@ export class IncidentResponseDto {
 }
 
 export class IncidentListResponseDto {
-	items: IncidentResponseDto[]
-	total: number
+	@Expose() @Type(() => IncidentResponseDto) items: IncidentResponseDto[]
+	@Expose() total: number
 }
 
 export class IncidentStatisticDto {
-	total: number
-	new: number
-	inProgress: number
-	inReview: number
-	close: number
-	reopen: number
+	@Expose() total: number
+	@Expose() new: number
+	@Expose() inProgress: number
+	@Expose() inReview: number
+	@Expose() close: number
+	@Expose() reopen: number
 }
