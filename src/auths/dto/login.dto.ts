@@ -14,8 +14,8 @@ export class LoginRequestDto {
 }
 
 export class LoginResponseDto {
-	@Expose() token: string
-	@Expose() tokenType: string = 'bearer'
+	@Expose() accessToken: string
+	@Expose() tokenType?: string = 'bearer'
 	@Expose() role: UserRoleEnum
 }
 

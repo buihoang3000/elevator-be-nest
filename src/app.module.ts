@@ -1,11 +1,20 @@
 import { ClassSerializerInterceptor, Module } from '@nestjs/common'
+import { ConfigModule } from '@nestjs/config'
 import { APP_INTERCEPTOR, Reflector } from '@nestjs/core'
 
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
+import { AuthModule } from './auths/auth.module'
+import { UsersModule } from './users/users.module'
 
 @Module({
-	imports: [],
+	imports: [
+		ConfigModule.forRoot({
+			isGlobal: true
+		}),
+		AuthModule,
+		UsersModule
+	],
 	controllers: [AppController],
 	providers: [
 		AppService,
@@ -13,9 +22,7 @@ import { AppService } from './app.service'
 			provide: APP_INTERCEPTOR,
 			useFactory: (reflector: Reflector) =>
 				new ClassSerializerInterceptor(reflector, {
-					// Chỉ giữ field có @Expose() → tránh lộ field thừa từ entity
 					excludeExtraneousValues: true,
-					// Bỏ field undefined khỏi response cho gọn (tùy chọn)
 					exposeUnsetFields: false
 				}),
 			inject: [Reflector]

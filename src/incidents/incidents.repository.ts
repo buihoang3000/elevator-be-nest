@@ -38,6 +38,6 @@ export class IncidentsRepository {
 		for (const [alias, st] of Object.entries(map)) {
 			qb.addSelect(`SUM(CASE WHEN i.status = ${st} THEN 1 ELSE 0 END)`, alias)
 		}
-		return qb.getRawOne<Record<string, string>>() // MySQL trả string -> ép Number ở service
+		return qb.getRawOne<Record<string, string>>()
 	}
 }

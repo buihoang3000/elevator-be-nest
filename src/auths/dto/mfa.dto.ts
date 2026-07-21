@@ -4,7 +4,12 @@ import { IsString } from 'class-validator'
 export class MfaChallengeResponseDto {
 	@Expose() mfaToken: string
 	@Expose() mfaEnrolled: boolean
-	@Expose() tokenType: string = 'mfa'
+	@Expose() tokenType?: string = 'mfa'
+}
+
+export class MfaSetupRequestDto {
+	@IsString()
+	sub: string
 }
 
 export class MfaSetupResponseDto {

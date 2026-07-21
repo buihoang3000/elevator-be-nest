@@ -9,8 +9,8 @@ export class UserResponseDto {
 	@Expose() phone?: string
 	@Expose() role: UserRoleEnum
 	@Expose() isActive: boolean
-	@Expose() createAt: Date
-	@Expose() updateAt: Date
+	@Expose() createdAt: Date
+	@Expose() updatedAt: Date
 	@Expose() canViewContractHistory: boolean
 }
 

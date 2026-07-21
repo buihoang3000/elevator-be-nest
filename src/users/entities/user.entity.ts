@@ -8,42 +8,42 @@ export class User extends UuidBaseEntity {
 	@Index()
 	@Column({ name: 'bit_index', type: 'int', unique: true })
 	@Generated('increment')
-	bit_index: number
+	bitIndex: number
 
 	@Column({ name: 'full_name', type: 'varchar', length: 255 })
-	full_name: string
+	fullName: string
 
 	@Column({ name: 'phone', type: 'varchar', length: 20, unique: true, nullable: true })
-	phone: string | null
+	phone?: string
 
 	@Column({ name: 'email', type: 'varchar', length: 255, unique: true, nullable: true })
-	email: string | null
+	email?: string
 
 	@Column({ name: 'password', type: 'varchar', length: 255, nullable: true })
-	password: string | null
+	password?: string
 
 	@Column({ name: 'auth_provider', type: 'varchar', length: 50, default: 'local' })
-	auth_provider: string
+	authProvider: string
 
 	@Index()
 	@Column({ name: 'provider_sub', type: 'varchar', length: 255, nullable: true })
-	provider_sub: string | null
+	providerSub?: string
 
 	@Column({ name: 'mfa_secret', type: 'varchar', length: 64, nullable: true })
-	mfa_secret: string | null
+	mfaSecret?: string
 
 	@Column({ name: 'is_mfa_enabled', type: 'bool', nullable: false, default: false })
-	is_mfa_enabled: boolean
+	isMfaEnabled: boolean
 
 	@Column({ name: 'mfa_failed_attempts', type: 'int', default: 0 })
-	mfa_failed_attempts: number
+	mfaFailedAttempts: number
 
 	@Column({ name: 'role', type: 'enum', enum: UserRoleEnum, default: UserRoleEnum.USER })
 	role: UserRoleEnum
 
 	@Column({ name: 'is_active', type: 'bool', nullable: false, default: true })
-	is_active: boolean
+	isActive: boolean
 
 	@Column({ name: 'can_view_contract_history', type: 'bool', nullable: false, default: false })
-	can_view_contract_history: boolean
+	canViewContractHistory: boolean
 }
