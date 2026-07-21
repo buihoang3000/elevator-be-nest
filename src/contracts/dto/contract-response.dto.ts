@@ -1,5 +1,8 @@
 import { Expose, Type } from 'class-transformer'
 
+import { ElevatorResponseDto } from '@/elevators/dto/elevator-response.dto'
+import { UserResponseDto } from '@/users/dto/user-response.dto'
+
 export class ContractResponseDto {
 	@Expose() id: string
 	@Expose() code: string

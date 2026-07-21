@@ -1,10 +1,10 @@
-export enum IncidentPriority {
+export enum IncidentPriorityEnum {
 	HIGH = 1,
 	MEDIUM = 2,
 	LOW = 3
 }
 
-export enum IncidentStatus {
+export enum IncidentStatusEnum {
 	NEW = 1,
 	IN_PROGRESS = 2,
 	IN_REVIEW = 3,

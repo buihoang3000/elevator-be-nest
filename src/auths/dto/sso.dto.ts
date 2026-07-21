@@ -1,13 +1,14 @@
 import { Expose } from 'class-transformer'
-import { IsString, Max } from 'class-validator'
+import { IsOptional, IsString, MaxLength } from 'class-validator'
 
 export class SSOCallbackRequestDto {
 	@IsString()
-	@Max(255)
+	@MaxLength(255)
 	code: string
 
+	@IsOptional()
 	@IsString()
-	@Max(255)
+	@MaxLength(255)
 	codeVerifier?: string
 }
 

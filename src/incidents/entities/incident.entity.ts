@@ -1,7 +1,7 @@
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm'
 
 import { UuidBaseEntity } from '@/common/entities/base.entity'
-import { IncidentPriority, IncidentStatus } from '@/common/enums/incident.enum'
+import { IncidentPriorityEnum, IncidentStatusEnum } from '@/common/enums/incident.enum'
 import { Elevator } from '@/elevators/entities/elevator.entity'
 import { User } from '@/users/entities/user.entity'
 
@@ -22,13 +22,13 @@ export class Incident extends UuidBaseEntity {
 	@Column({
 		name: 'priority',
 		type: 'enum',
-		enum: IncidentPriority,
-		default: IncidentPriority.LOW
+		enum: IncidentPriorityEnum,
+		default: IncidentPriorityEnum.LOW
 	})
-	priority: IncidentPriority
+	priority: IncidentPriorityEnum
 
-	@Column({ name: 'status', type: 'enum', enum: IncidentStatus, default: IncidentStatus.NEW })
-	status: IncidentStatus
+	@Column({ name: 'status', type: 'enum', enum: IncidentStatusEnum, default: IncidentStatusEnum.NEW })
+	status: IncidentStatusEnum
 
 	@Column({ name: 'updated_by', type: 'uuid', nullable: true })
 	updatedBy: string | null

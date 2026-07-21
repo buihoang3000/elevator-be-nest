@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { In, Repository } from 'typeorm'
 
-import { IncidentStatus } from '@/common/enums/incident.enum'
+import { IncidentStatusEnum } from '@/common/enums/incident.enum'
 
 import { Incident } from './entities/incident.entity'
 
@@ -28,12 +28,12 @@ export class IncidentsRepository {
 
 	async getStatistics() {
 		const qb = this.repo.createQueryBuilder('i').select('COUNT(*)', 'total')
-		const map: Record<string, IncidentStatus> = {
-			new: IncidentStatus.NEW,
-			inProgress: IncidentStatus.IN_PROGRESS,
-			inReview: IncidentStatus.IN_REVIEW,
-			close: IncidentStatus.CLOSE,
-			reopen: IncidentStatus.REOPEN
+		const map: Record<string, IncidentStatusEnum> = {
+			new: IncidentStatusEnum.NEW,
+			inProgress: IncidentStatusEnum.IN_PROGRESS,
+			inReview: IncidentStatusEnum.IN_REVIEW,
+			close: IncidentStatusEnum.CLOSE,
+			reopen: IncidentStatusEnum.REOPEN
 		}
 		for (const [alias, st] of Object.entries(map)) {
 			qb.addSelect(`SUM(CASE WHEN i.status = ${st} THEN 1 ELSE 0 END)`, alias)

@@ -1,4 +1,4 @@
-import { IsArray, IsNumber, IsOptional, IsString, IsUUID } from 'class-validator'
+import { IsArray, IsDate, IsNumber, IsOptional, IsString, IsUUID } from 'class-validator'
 
 export class CreateContractDto {
 	@IsString()
@@ -7,15 +7,16 @@ export class CreateContractDto {
 	@IsUUID()
 	customerId: string
 
-	@IsString()
+	@IsDate()
 	signedAt: Date
 
-	@IsString()
+	@IsDate()
 	expiredAt: Date
 
-	@IsString()
-	contractValue: string
+	@IsNumber()
+	contractValue: number
 
+	@IsOptional()
 	@IsString()
 	description?: string
 

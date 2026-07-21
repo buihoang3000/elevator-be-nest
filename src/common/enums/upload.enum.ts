@@ -1,0 +1,7 @@
+export enum UploadStatusEnum {
+	PENDING = 'PENDING',
+	UPLOADING = 'UPLOADING',
+	PROCESSING = 'PROCESSING',
+	COMPLETED = 'COMPLETED',
+	FAILED = 'FAILEDd'
+}

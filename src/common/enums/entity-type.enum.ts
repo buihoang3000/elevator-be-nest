@@ -1,0 +1,8 @@
+export enum EntityTypeEnum {
+	INCIDENT = 'INCIDENT',
+	MAINTENANCE = 'MAINTENANCE',
+	CONTRACT = 'CONTRACT',
+	USER = 'USER',
+	ELEVATOR = 'ELEVATOR',
+	ALARM = 'ALARM'
+}

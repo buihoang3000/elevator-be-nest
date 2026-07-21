@@ -4,11 +4,11 @@ import { Queue } from 'bullmq'
 import { DataSource } from 'typeorm'
 
 import { Alarm } from '../alarms/entities/alarm.entity'
-import { IncidentPriority } from '../common/enums/incident.enum'
+import { IncidentPriorityEnum } from '../common/enums/incident.enum'
 import { ElevatorsRepository } from '../elevators/elevators.repository'
 import { Elevator } from '../elevators/entities/elevator.entity'
 import { SearchIndexService } from '../search/search-index.service'
-import { CreateIncidentDto } from './dto/create-incident.dto'
+import { CreateIncidentDto } from './dto/incident-request.dto'
 import { UpdateIncidentDto } from './dto/update-incident.dto'
 import { Incident } from './entities/incident.entity'
 import { IncidentsRepository } from './incidents.repository'
@@ -76,7 +76,7 @@ export class IncidentsService {
 			})
 			await manager.save(entity)
 
-			if (entity.priority === IncidentPriority.HIGH) {
+			if (entity.priority === IncidentPriorityEnum.HIGH) {
 				await this.alarmService.raiseForIncident(manager, entity)
 			}
 			return entity
@@ -94,7 +94,7 @@ export class IncidentsService {
 			Object.assign(entity, dto)
 			entity.updatedBy = updatedBy
 
-			if (entity.priority === IncidentPriority.HIGH) {
+			if (entity.priority === IncidentPriorityEnum.HIGH) {
 				const existed = await manager.findOne(Alarm, {
 					where: { incidentId: entity.id }
 				})
