@@ -4,6 +4,7 @@ import * as bcrypt from 'bcrypt'
 import { UserRoleEnum } from '@/common/enums/user.enum'
 
 import { UserCreateDto, UserUpdateDto } from './dto/user-request.dto'
+import { UserResponseDto } from './dto/user-response.dto'
 import { User } from './entities/user.entity'
 import { UsersRepository } from './users.repository'
 
@@ -31,7 +32,7 @@ export class UsersService {
 		return user
 	}
 
-	async getCurrentUser(identifier: string) {
+	async getCurrentUser(identifier: string): Promise<UserResponseDto> {
 		const user = await this.usersRepo.getByLogin(identifier)
 
 		if (!user) throw new NotFoundException('USER_NOT_FOUND')

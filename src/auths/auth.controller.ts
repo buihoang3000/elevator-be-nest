@@ -22,12 +22,14 @@ export class AuthController {
 
 	@Post('mfa/setup')
 	@UseGuards(TokenScopeGuard(TokenScopeEnum.MFA))
+	@ResponseMessage('MFA setup successful. Secret and QR code issued.')
 	async mfaSetup(@CurrentUser() payload: TokenPayload): Promise<MfaSetupResponseDto> {
 		return this.authService.mfaSetup(payload.sub)
 	}
 
 	@Post('mfa/confirm')
 	@UseGuards(TokenScopeGuard(TokenScopeEnum.MFA))
+	@ResponseMessage('MFA confirmation successful. Access token issued.')
 	async mfaConfirm(
 		@CurrentUser() payload: TokenPayload,
 		@Body() body: MfaConfirmRequestDto
@@ -37,17 +39,15 @@ export class AuthController {
 
 	@Post('mfa/verify')
 	@UseGuards(TokenScopeGuard(TokenScopeEnum.MFA))
+	@ResponseMessage('Verification successful. Access token issued.')
 	async mfaVerify(@CurrentUser() payload: TokenPayload, @Body() body: MfaVerifyRequestDto): Promise<LoginResponseDto> {
 		return this.authService.mfaVerify(payload.sub, body.code)
 	}
 
-	@Get('secure-token')
-	secureToken(): string {
-		return 'This is a secure token endpoint'
-	}
-
 	@Get('refresh-token')
-	async refreshToken(@Body('token') token: string): Promise<LoginResponseDto> {
-		return this.authService.refreshAccessToken(token)
+	@UseGuards(TokenScopeGuard())
+	@ResponseMessage('Access token refreshed successfully.')
+	async refreshToken(@CurrentUser() payload: TokenPayload): Promise<LoginResponseDto> {
+		return this.authService.refreshAccessToken(payload.sub)
 	}
 }

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { JwtService } from '@nestjs/jwt'
 import { generateSecret, verifySync } from 'otplib'
@@ -22,7 +22,8 @@ export class TokenService {
 			{
 				sub: user.email || user.phone || user.id,
 				jti: user.id,
-				scope: TokenScopeEnum.ACCESS
+				scope: TokenScopeEnum.ACCESS,
+				role: user.role
 			},
 			{
 				audience: this.config.get<string>('AUDIENCE') ?? 'mbe-elevator',
@@ -39,7 +40,7 @@ export class TokenService {
 				issuer: this.config.get<string>('ISS') ?? 'iu2000'
 			})
 		} catch {
-			throw new Error('INVALID_TOKEN')
+			throw new UnauthorizedException('INVALID_TOKEN')
 		}
 	}
 

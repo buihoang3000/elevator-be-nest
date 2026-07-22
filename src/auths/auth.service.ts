@@ -142,9 +142,8 @@ export class AuthService {
 		return user
 	}
 
-	async refreshAccessToken(token: string): Promise<LoginResponseDto> {
-		const payload = this.tokenService.verifyToken(token)
-		const user = await this.usersRepo.getByLogin(payload.sub)
+	async refreshAccessToken(sub: string): Promise<LoginResponseDto> {
+		const user = await this.usersRepo.getByLogin(sub)
 
 		if (!user) throw new UnauthorizedException('USER_NOT_FOUND')
 
