@@ -73,8 +73,9 @@ export class TokenService {
 		return `otpauth://totp/${label}?secret=${secret}&issuer=${encodedIssuer}`
 	}
 
-	buildQrCodeBase64(otpAuthUri: string): Promise<string> {
-		return QRCode.toDataURL(otpAuthUri)
+	async buildQrCodeBase64(otpAuthUri: string): Promise<string> {
+		const dataUrl = await QRCode.toDataURL(otpAuthUri)
+		return dataUrl.replace(/^data:image\/png;base64,/, '')
 	}
 
 	verifyTotpCode(secret: string, code: string): boolean {

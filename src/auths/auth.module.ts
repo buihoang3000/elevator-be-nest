@@ -1,12 +1,14 @@
-import { Module } from '@nestjs/common'
+import { Global, Module } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { JwtModule } from '@nestjs/jwt'
 
 import { UsersModule } from '@/users/users.module'
 
+import { AuthController } from './auth.controller'
 import { AuthService } from './auth.service'
 import { TokenService } from './token.service'
 
+@Global()
 @Module({
 	imports: [
 		UsersModule,
@@ -17,6 +19,7 @@ import { TokenService } from './token.service'
 			})
 		})
 	],
+	controllers: [AuthController],
 	providers: [AuthService, TokenService],
 	exports: [AuthService, TokenService]
 })

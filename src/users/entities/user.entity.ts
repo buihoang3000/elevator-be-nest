@@ -5,7 +5,6 @@ import { UserRoleEnum } from '@/common/enums/user.enum'
 
 @Entity('users')
 export class User extends UuidBaseEntity {
-	@Index()
 	@Column({ name: 'bit_index', type: 'int', unique: true })
 	@Generated('increment')
 	bitIndex: number

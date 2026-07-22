@@ -6,7 +6,7 @@ import { User } from '@/users/entities/user.entity'
 import { UsersRepository } from '@/users/users.repository'
 
 import { LoginRequestDto, LoginResponseDto } from './dto/login.dto'
-import { MfaChallengeResponseDto, MfaSetupRequestDto, MfaSetupResponseDto } from './dto/mfa.dto'
+import { MfaChallengeResponseDto, MfaSetupResponseDto } from './dto/mfa.dto'
 import { TokenService } from './token.service'
 
 @Injectable()
@@ -33,12 +33,13 @@ export class AuthService {
 
 		return {
 			mfaToken,
-			mfaEnrolled: user.isMfaEnabled
+			mfaEnrolled: user.isMfaEnabled,
+			tokenType: 'mfa'
 		}
 	}
 
-	async mfaSetup(mfaPayload: MfaSetupRequestDto): Promise<MfaSetupResponseDto> {
-		const user = await this.usersRepo.getByLogin(mfaPayload.sub)
+	async mfaSetup(sub: string): Promise<MfaSetupResponseDto> {
+		const user = await this.usersRepo.getByLogin(sub)
 
 		if (!user) throw new UnauthorizedException('USER_NOT_FOUND')
 
@@ -71,8 +72,8 @@ export class AuthService {
 		}
 	}
 
-	async mfaConfirm(mfaPayload: MfaSetupRequestDto, code: string): Promise<LoginResponseDto> {
-		const user = await this.usersRepo.getByLogin(mfaPayload.sub)
+	async mfaConfirm(sub: string, code: string): Promise<LoginResponseDto> {
+		const user = await this.usersRepo.getByLogin(sub)
 
 		if (!user) throw new UnauthorizedException('USER_NOT_FOUND')
 
@@ -104,8 +105,8 @@ export class AuthService {
 		}
 	}
 
-	async mfaVerify(mfaPayload: MfaSetupRequestDto, code: string): Promise<LoginResponseDto> {
-		const user = await this.usersRepo.getByLogin(mfaPayload.sub)
+	async mfaVerify(sub: string, code: string): Promise<LoginResponseDto> {
+		const user = await this.usersRepo.getByLogin(sub)
 
 		if (!user) throw new UnauthorizedException('USER_NOT_FOUND')
 

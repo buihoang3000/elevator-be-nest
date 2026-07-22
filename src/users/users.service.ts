@@ -31,6 +31,13 @@ export class UsersService {
 		return user
 	}
 
+	async getCurrentUser(identifier: string) {
+		const user = await this.usersRepo.getByLogin(identifier)
+
+		if (!user) throw new NotFoundException('USER_NOT_FOUND')
+		return user
+	}
+
 	async createUser(dto: UserCreateDto) {
 		if (dto.email) {
 			const existingUser = await this.usersRepo.getByEmail(dto.email)

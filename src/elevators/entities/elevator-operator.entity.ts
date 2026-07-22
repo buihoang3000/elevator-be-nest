@@ -1,12 +1,13 @@
 import { Column, Entity, JoinColumn, ManyToOne, Unique } from 'typeorm'
 
+import { UuidBaseEntity } from '@/common/entities/base.entity'
 import { User } from '@/users/entities/user.entity'
 
 import { Elevator } from './elevator.entity'
 
 @Entity('elevators_operators')
 @Unique('uq_elevator_operator', ['elevator', 'operator'])
-export class ElevatorOperator {
+export class ElevatorOperator extends UuidBaseEntity {
 	@ManyToOne(() => Elevator, (elevator) => elevator.operators, {
 		onDelete: 'CASCADE'
 	})
